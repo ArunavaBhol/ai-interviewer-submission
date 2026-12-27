@@ -1,0 +1,4 @@
+llama-cpp-python==0.3.38
+jsonschema==4.23.0
+psutil==6.1.0
+pytest==8.3.4
