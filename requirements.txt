@@ -1,4 +1,6 @@
-llama-cpp-python==0.3.38
+llama-cpp-python==0.3.37
+nvidia-cuda-runtime-cu12==12.9.79
+nvidia-cublas-cu12==12.9.2.10
 jsonschema==4.23.0
 psutil==6.1.0
 pytest==8.3.4

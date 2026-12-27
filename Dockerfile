@@ -18,12 +18,12 @@ COPY requirements.txt /app/requirements.txt
 
 RUN python3 -m pip install --no-cache-dir --upgrade pip==24.3.1 \
     && python3 -m pip install --no-cache-dir \
-       --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124 \
-       -r /app/requirements.txt
+       --extra-index-url [https://abetlen.github.io/llama-cpp-python/whl/cu124](https://abetlen.github.io/llama-cpp-python/whl/cu124) \
+       llama-cpp-python==0.3.37 jsonschema==4.23.0 psutil==6.1.0
 
 RUN mkdir -p /app/models \
     && curl -fSL --retry 3 \
-       "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/13fb94bfda8c/qwen2.5-coder-7b-instruct-q4_k_m.gguf" \
+       "[https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/13fb94bfda8c8cf22497dc57b78f391a9acb426a/qwen2.5-coder-7b-instruct-q4_k_m.gguf](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/13fb94bfda8c8cf22497dc57b78f391a9acb426a/qwen2.5-coder-7b-instruct-q4_k_m.gguf)" \
        -o /app/models/qwen2.5-coder-7b-instruct-q4_k_m.gguf \
     && echo "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c  /app/models/qwen2.5-coder-7b-instruct-q4_k_m.gguf" | sha256sum -c -
 

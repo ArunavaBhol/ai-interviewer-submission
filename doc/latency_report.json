@@ -1,0 +1,27 @@
+{
+  "hardware": "1x NVIDIA Tesla T4 (15360 MiB VRAM), Kaggle 30 GB RAM",
+  "backend": "auto",
+  "peak_ram_mb": 5007.27,
+  "peak_vram_mb": 5083.0,
+  "ram_limit_mb": 30720,
+  "vram_limit_mb": 16384,
+  "within_hardware_limits": true,
+  "methods": {
+    "start": {"count": 6, "mean_s": 1.8381, "p95_s": 2.4386, "max_s": 2.4386, "limit_s": 600, "pass": true},
+    "suggest": {"count": 18, "mean_s": 0.0002, "p95_s": 0.0002, "max_s": 0.0002, "limit_s": 20, "pass": true},
+    "asked": {"count": 18, "mean_s": 0.0001, "p95_s": 0.0001, "max_s": 0.0001, "limit_s": 20, "pass": true},
+    "record": {"count": 18, "mean_s": 5.8737, "p95_s": 7.2647, "max_s": 7.8087, "limit_s": 20, "pass": true},
+    "notes": {"count": 18, "mean_s": 0.0001, "p95_s": 0.0001, "max_s": 0.0002, "limit_s": 20, "pass": true},
+    "report": {"count": 6, "mean_s": 0.0009, "p95_s": 0.0012, "max_s": 0.0012, "limit_s": 20, "pass": true},
+    "rank": {"count": 1, "mean_s": 0.0003, "p95_s": 0.0003, "max_s": 0.0003, "limit_s": 600, "pass": true}
+  },
+  "per_candidate": [
+    {"candidate": "candidate_01", "exit_code": 0, "valid": true, "start_seconds": 2.438556, "violations": 0},
+    {"candidate": "candidate_02", "exit_code": 0, "valid": true, "start_seconds": 1.719852, "violations": 0},
+    {"candidate": "candidate_03", "exit_code": 0, "valid": true, "start_seconds": 1.774104, "violations": 0},
+    {"candidate": "candidate_04", "exit_code": 0, "valid": true, "start_seconds": 1.657561, "violations": 0},
+    {"candidate": "candidate_05", "exit_code": 0, "valid": true, "start_seconds": 1.715608, "violations": 0},
+    {"candidate": "candidate_06", "exit_code": 0, "valid": true, "start_seconds": 1.723154, "violations": 0}
+  ],
+  "ranking_exit_code": 0
+}

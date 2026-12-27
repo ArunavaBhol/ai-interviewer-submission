@@ -9,7 +9,7 @@ from .security import detect_injections, sanitize_untrusted_text
 
 BULLET_RE = re.compile(r"[-*\u2022][ \t]+(\S.*)")
 HEADING_RE = re.compile(r"(#+)[ \t]+(\S.*)")
-TITLE_END_RE = re.compile(r"\s+[-|\u2013\u2014]+(?:\s+|\$)")
+TITLE_END_RE = re.compile(r"\s+[-|\u2013\u2014]+(?:\s+|$)")
 
 SYMBOL_PATTERNS = {
     ".js": re.compile(r"(?m)^\s*(?:export\s+)?(?:async\s+)?(?:function\s+([A-Za-z_]\w*)|class\s+([A-Za-z_]\w*)|(?:const|let|var)\s+([A-Za-z_]\w*)\s*=\s*(?:async\s*)?\([^)]*\)\s*=>)"),
@@ -36,7 +36,10 @@ STOPWORDS = {
     "against", "including", "such", "about", "understand", "behave", "fails", "failure",
     "well", "good", "make", "made", "more", "most", "some", "each", "other", "than",
     "also", "they", "them", "their", "there", "then", "only", "very", "like", "just",
-    "need", "needs", "used", "uses", "using", "based", "given", "part", "parts",
+    "need", "needs", "uses", "based", "given", "part", "parts", "author", "user", "users",
+    "language", "complete", "program", "service", "organised", "organized", "written",
+    "say", "cover", "would", "change", "under", "new", "constraint", "small", "meaningful",
+    "history", "storing", "format", "designed", "yourself", "one", "way",
 }
 
 

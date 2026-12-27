@@ -1,7 +1,7 @@
 import os
 
 MODEL_REPO = "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF"
-MODEL_REVISION = "13fb94bfda8c"
+MODEL_REVISION = "13fb94bfda8c8cf22497dc57b78f391a9acb426a"
 MODEL_FILENAME = "qwen2.5-coder-7b-instruct-q4_k_m.gguf"
 MODEL_SHA256 = "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c"
 DEFAULT_MODEL_PATH = os.environ.get(
@@ -9,8 +9,6 @@ DEFAULT_MODEL_PATH = os.environ.get(
     os.path.join("/app/models", MODEL_FILENAME),
 )
 
-# "auto" loads GGUF when present, else deterministic heuristic mode.
-# Set INTERVIEWER_LLM_BACKEND=heuristic for fast CPU-only tests.
 LLM_BACKEND = os.environ.get("INTERVIEWER_LLM_BACKEND", "auto")
 
 LLM_N_CTX = 8192

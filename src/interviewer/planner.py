@@ -1,8 +1,16 @@
+import re
 from typing import Any, Dict, List, Tuple
 
 from .forensics import RepoForensics, extract_keywords
 from .heuristics import HEURISTIC_REGISTRY
 from .security import one_line
+
+STRICT_TECH_TERMS = (
+    "redis", "jwt", "docker", "kubernetes", "k8s", "graphql", "kafka", "mongodb",
+    "postgresql", "postgres", "mysql", "elasticsearch", "tensorflow", "pytorch",
+    "fastapi", "flask", "django", "react", "angular", "vue", "grpc", "celery",
+    "airflow", "spark", "rabbitmq", "memcached",
+)
 
 
 def verify_resume_claims(
@@ -12,6 +20,7 @@ def verify_resume_claims(
     corpus = set(forensics.code_corpus_keywords)
     corpus.update(d.lower() for d in forensics.dependencies)
     corpus.update(s.name.lower() for s in forensics.symbols)
+    file_names_lower = " ".join(forensics.files).lower()
     threshold = float(HEURISTIC_REGISTRY["resume_claim_match_ratio"].threshold)
 
     results: List[Dict[str, Any]] = []
@@ -22,12 +31,34 @@ def verify_resume_claims(
         ev: List[Dict[str, Any]] = [{"type": "resume", "quote": raw_quote}]
 
         lower = claim_text.lower()
+        # 1. Explicit contradiction: claims named technologies completely absent from repo
+        missing_tech = []
+        for term in STRICT_TECH_TERMS:
+            if re.search(rf"\b{re.escape(term)}\b", lower):
+                # Skip negated statements like "no Flask or FastAPI" or "without Docker"
+                if re.search(rf"\b(no|not|without|instead\s+of|rather\s+than)\s+(?:\w+\s+){{0,3}}{re.escape(term)}\b", lower):
+                    continue
+                present = (term in corpus) or (term in file_names_lower) or (term == "docker" and "dockerfile" in file_names_lower)
+                if not present:
+                    missing_tech.append(term)
+        if missing_tech:
+            ev.append(forensics.primary_code_evidence)
+            ev.append(forensics.head_commit_evidence)
+            results.append({"claim": claim_text, "status": "contradicted", "evidence": ev})
+            continue
+
+        # 2. Explicit contradiction: claims zero libraries/dependencies when external deps exist
         if ("no dependencies" in lower or "zero dependencies" in lower or "no libraries" in lower) and len(forensics.dependencies) >= 3:
             ev.append(forensics.primary_code_evidence)
             results.append({"claim": claim_text, "status": "contradicted", "evidence": ev})
             continue
 
-        if ("tests pass" in lower or "builds cleanly" in lower) and forensics.build_status == "failure":
+        # 3. Explicit contradiction: claims passing tests / 100% coverage / clean build when build failed
+        if (
+            "tests pass" in lower
+            or "builds cleanly" in lower
+            or re.search(r"\b(9\d|100)%\s+(unit\s+)?test\s+coverage\b", lower)
+        ) and forensics.build_status == "failure":
             ev.append({"type": "build", "repo": forensics.repo})
             results.append({"claim": claim_text, "status": "contradicted", "evidence": ev})
             continue
@@ -75,8 +106,7 @@ def score_project_jd_relevance(
         kws = req.get("keywords", [])
         anchor_hit = any(a in corpus for a in anchors) if anchors else True
         hits = [k for k in kws if k in corpus]
-        # Require anchor topic hit (e.g. SQL / Python / ETL) and >=2 technical tokens (or >=35% overlap)
-        if anchor_hit and (len(hits) >= 2 or (kws and len(hits) / len(kws) >= 0.35)):
+        if anchor_hit and (len(hits) >= 2 or (kws and len(hits) / len(kws) >= 0.40)):
             matched_reqs.append(req["requirement"])
             total_hits += len(hits)
 
